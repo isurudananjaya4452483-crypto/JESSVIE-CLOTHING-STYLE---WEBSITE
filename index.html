@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessvie Styles | Live in Your Dreams</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#FF6B6B',
+                            dark: '#2D3436',
+                            gold: '#D4AF37',
+                            light: '#FFF0F5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B6B;
+            border-radius: 4px;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-brand-light text-brand-dark overflow-x-hidden">
+
+    <!-- Enter Screen Overlay -->
+    <div id="enter-screen"
+        class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="text-center space-y-6">
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-brand-dark animate-fade-in-up">Jessvie Styles</h1>
+            <p class="text-brand-pink tracking-widest uppercase text-sm animate-pulse">Live in Your Dreams</p>
+            <button id="enter-site-btn"
+                class="mt-8 px-8 py-3 bg-brand-dark text-white rounded-full hover:bg-brand-pink transition-all transform hover:scale-105 shadow-xl font-medium">
+                Enter Experience
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <!-- Logo -->
+                <img src="assets/images/logo.png" alt="Jessvie Logo"
+                    class="w-12 h-12 object-contain group-hover:scale-110 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-2xl font-serif font-bold tracking-wide">JESSVIE</span>
+                    <span class="text-xs uppercase tracking-widest text-brand-gold">Styles</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="index.html"
+                    class="hover:text-brand-pink transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink after:transition-all hover:after:w-full">Home</a>
+                <a href="shop.html"
+                    class="hover:text-brand-pink transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink after:transition-all hover:after:w-full">Shop</a>
+                <a href="about.html"
+                    class="hover:text-brand-pink transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink after:transition-all hover:after:w-full">About</a>
+                <a href="contact.html"
+                    class="hover:text-brand-pink transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink after:transition-all hover:after:w-full">Contact</a>
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <button class="hover:text-brand-pink"><i data-lucide="search"></i></button>
+                <button onclick="openCart()" class="hover:text-brand-pink relative">
+                    <i data-lucide="shopping-bag"></i>
+                    <span
+                        class="cart-count absolute -top-1 -right-1 bg-brand-pink text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button class="md:hidden hover:text-brand-pink"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 bg-black/20 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop"
+            alt="Jessvie Fashion" class="absolute inset-0 w-full h-full object-cover animate-scale-slow">
+
+        <div class="relative z-20 text-center text-white space-y-6 px-4" data-aos="fade-up" data-aos-duration="1000">
+            <p class="text-sm md:text-lg tracking-[0.3em] uppercase opacity-90">Welcome to Jessvie</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold leading-tight">
+                Live in Your <br /><span class="text-brand-pink italic">Dreams</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-lg opacity-90 font-light">
+                Discover the finest collection of fashion for ladies, kids, and premium home essentials.
+            </p>
+            <div class="pt-8 flex gap-4 justify-center">
+                <a href="shop.html"
+                    class="bg-brand-pink text-white px-8 py-3 rounded-full hover:bg-white hover:text-brand-pink transition-all transform hover:scale-105 shadow-lg font-medium tracking-wide">
+                    Shop Collection
+                </a>
+                <a href="#categories"
+                    class="border border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-brand-dark transition-all font-medium tracking-wide">
+                    Explore
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-serif font-bold text-brand-dark mb-4">Curated Collections</h2>
+            <div class="w-24 h-1 bg-brand-pink mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Ladies -->
+            <div class="group relative overflow-hidden rounded-2xl h-96 shadow-xl cursor-pointer" data-aos="fade-up"
+                data-aos-delay="0">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Ladies">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity">
+                </div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h3 class="text-3xl font-serif font-bold mb-2">Ladies Wear</h3>
+                    <p
+                        class="mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                        Elegant dresses for every occasion.</p>
+                    <a href="shop.html?cat=ladies"
+                        class="inline-block border-b border-white pb-1 hover:text-brand-pink hover:border-brand-pink transition-colors">Shop
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- Kids/Babies -->
+            <div class="group relative overflow-hidden rounded-2xl h-96 shadow-xl cursor-pointer" data-aos="fade-up"
+                data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=800"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Kids">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity">
+                </div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h3 class="text-3xl font-serif font-bold mb-2">Little Ones</h3>
+                    <p
+                        class="mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                        Comfort & style for your babies.</p>
+                    <a href="shop.html?cat=kids"
+                        class="inline-block border-b border-white pb-1 hover:text-brand-pink hover:border-brand-pink transition-colors">Shop
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- Home/Pillows -->
+            <div class="group relative overflow-hidden rounded-2xl h-96 shadow-xl cursor-pointer" data-aos="fade-up"
+                data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Home">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity">
+                </div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h3 class="text-3xl font-serif font-bold mb-2">Home & Comfort</h3>
+                    <p
+                        class="mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                        Premium pillows and decor.</p>
+                    <a href="shop.html?cat=home"
+                        class="inline-block border-b border-white pb-1 hover:text-brand-pink hover:border-brand-pink transition-colors">Shop
+                        Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12" data-aos="fade-right">
+                <div>
+                    <span class="text-brand-pink font-bold tracking-widest uppercase text-sm">Fresh In</span>
+                    <h2 class="text-4xl font-serif font-bold mt-2">New Arrivals</h2>
+                </div>
+                <a href="shop.html"
+                    class="hidden md:flex items-center gap-2 hover:text-brand-pink transition-colors">View All <i
+                        data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+
+            <!-- Swiper Container -->
+            <div class="swiper mySwiper pb-12" data-aos="fade-up">
+                <div class="swiper-wrapper" id="new-arrivals-container">
+                    <!-- Products will be injected via JS -->
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div data-aos="fade-up" data-aos-delay="0">
+                <div
+                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-brand-pink">
+                    <i data-lucide="truck" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-serif font-bold mb-2">Islandwide Delivery</h3>
+                <p class="text-gray-500 text-sm">We deliver your dreams to your doorstep, anywhere in Sri Lanka.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div
+                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-brand-pink">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-serif font-bold mb-2">Secure Payments</h3>
+                <p class="text-gray-500 text-sm">Cash on delivery and bank transfers for your peace of mind.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <div
+                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-brand-pink">
+                    <i data-lucide="smile" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-serif font-bold mb-2">Happiness Guaranteed</h3>
+                <p class="text-gray-500 text-sm">We ensure you love what you buy. Quality is our promise.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-700 pb-12">
+            <div class="space-y-4">
+                <a href="#" class="text-3xl font-serif font-bold">JESSVIE</a>
+                <p class="text-gray-400 text-sm leading-relaxed">Live in your dreams with our exclusive collection of
+                    fashion and home essentials.</p>
+                <div class="flex gap-4 pt-4">
+                    <a href="https://www.facebook.com/share/1DFbVGC2J4/?mibextid=wwXIfr" target="_blank"
+                        class="hover:text-brand-pink transition-colors"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="hover:text-brand-pink transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="hover:text-brand-pink transition-colors"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6">Explore</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Ladies Collection</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Kids & Love</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Home Decor</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6">Customer Care</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Shipping Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Returns & Exchanges</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6">Contact</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li class="flex gap-3"><i data-lucide="map-pin" class="text-brand-pink shrink-0"></i> Madampe road,
+                        Udubaddawa</li>
+                    <li class="flex gap-3"><i data-lucide="phone" class="text-brand-pink shrink-0"></i> 077 83 90 523 /
+                        071 84 04 705
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 Jessvie Styles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100, // offset (in px) from the original trigger point
+            duration: 800, // values from 0 to 3000, with step 50ms
+            easing: 'ease-out-cubic',
+        });
+
+        // Initialize Swiper
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 4,
+                    spaceBetween: 30,
+                },
+            },
+        });
+
+        // Load Dynamic Products
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load New Arrivals
+            renderProducts('new-arrivals-container', (p) => p.isNew, true);
+            swiper.update(); // Update Swiper after adding slides
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'shadow-sm');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass-nav', 'shadow-sm', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+    </script>
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity">
+    </div>
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-80 h-full bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-brand-light">
+            <h2 class="text-xl font-serif font-bold">Shopping Bag</h2>
+            <button onclick="closeCart()" class="p-2 hover:bg-white rounded-full transition-colors"><i
+                    data-lucide="x"></i></button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <!-- Items injected via JS -->
+            <div class="text-center text-gray-400 mt-10">
+                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                <p>Your bag is empty</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-brand-light">
+            <div class="flex justify-between items-center mb-4 text-lg font-bold">
+                <span>Total</span>
+                <span id="cart-total">LKR 0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()"
+                class="w-full bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 transition flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/music.js"></script>
+</body>
+
+</html>

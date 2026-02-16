@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Jessvie Styles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#FF6B6B',
+                            dark: '#2D3436',
+                            gold: '#D4AF37',
+                            light: '#FFF0F5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-light text-brand-dark min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white shadow-sm py-2 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="assets/images/logo.png" alt="Jessvie Logo"
+                    class="w-12 h-12 object-contain group-hover:scale-110 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-2xl font-serif font-bold tracking-wide">JESSVIE</span>
+                </div>
+            </a>
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="index.html" class="hover:text-brand-pink transition-colors">Home</a>
+                <a href="shop.html" class="hover:text-brand-pink transition-colors">Shop</a>
+                <a href="about.html" class="hover:text-brand-pink transition-colors">About</a>
+                <a href="contact.html" class="text-brand-pink font-bold border-b-2 border-brand-pink">Contact</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button onclick="openCart()" class="hover:text-brand-pink relative">
+                    <i data-lucide="shopping-bag"></i>
+                    <span
+                        class="cart-count absolute -top-1 -right-1 bg-brand-pink text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button class="md:hidden hover:text-brand-pink"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+            <!-- Contact Info -->
+            <div class="space-y-8" data-aos="fade-right">
+                <div>
+                    <h1 class="text-5xl font-serif font-bold mb-4">Get in Touch</h1>
+                    <p class="text-gray-600 text-lg">We'd love to hear from you. Whether you have a question about our
+                        collections, need styling advice, or just want to say hello.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white p-3 rounded-full shadow-sm text-brand-pink"><i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Visit Our Store</h3>
+                            <p class="text-gray-500">Madampe road, Udubaddawa <br>(6km from Kuliyapitiya town)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white p-3 rounded-full shadow-sm text-brand-pink"><i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Call Us</h3>
+                            <p class="text-gray-500">077 83 90 523 <br> 071 84 04 705</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white p-3 rounded-full shadow-sm text-brand-pink"><i
+                                data-lucide="message-circle"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg">WhatsApp</h3>
+                            <a href="https://wa.me/94778390523" target="_blank"
+                                class="text-brand-pink underline hover:text-brand-dark transition-colors">Chat with us
+                                directly</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8">
+                    <h3 class="font-serif font-bold text-2xl mb-4 italic">"Dress like a princess"</h3>
+                    <div class="h-1 w-20 bg-brand-pink rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl" data-aos="fade-left">
+                <form class="space-y-6"
+                    onsubmit="event.preventDefault(); alert('Message sent successfully! We will contact you soon.');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">First Name</label>
+                            <input type="text"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-pink focus:bg-white transition-colors"
+                                placeholder="Jane">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Last Name</label>
+                            <input type="text"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-pink focus:bg-white transition-colors"
+                                placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Email Address</label>
+                        <input type="email"
+                            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-pink focus:bg-white transition-colors"
+                            placeholder="jane@example.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Phone Number</label>
+                        <input type="tel"
+                            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-pink focus:bg-white transition-colors"
+                            placeholder="077 123 4567">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Message</label>
+                        <textarea
+                            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-pink focus:bg-white transition-colors h-32 resize-none"
+                            placeholder="I'm interested in..."></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-brand-pink text-white font-bold py-4 rounded-lg hover:bg-brand-dark transition-colors shadow-lg transform hover:-translate-y-1">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- FAQ Section -->
+            <section class="max-w-4xl mx-auto mt-24" data-aos="fade-up">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-serif font-bold mb-4">Frequently Asked Questions</h2>
+                    <div class="w-16 h-1 bg-brand-pink mx-auto"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow bg-white">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><i data-lucide="clock"
+                                class="text-brand-pink w-5 h-5"></i> How long does delivery take?</h3>
+                        <p class="text-gray-600">Usually 2-3 working days within Colombo, and 3-5 days for other areas.
+                        </p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow bg-white">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><i data-lucide="credit-card"
+                                class="text-brand-pink w-5 h-5"></i> What form of payments do you accept?</h3>
+                        <p class="text-gray-600">We accept Bank Transfers and Cash on Delivery (COD).</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow bg-white">
+                        <h3 class="font-bold text-lg mb-2 flex items-center gap-2"><i data-lucide="refresh-cw"
+                                class="text-brand-pink w-5 h-5"></i> Can I return items?</h3>
+                        <p class="text-gray-600">Yes, you can exchange items within 7 days if they are unworn and tags
+                            are intact.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-10 pb-6 text-center mt-auto">
+        <div class="flex gap-4 justify-center mb-6">
+            <a href="https://www.facebook.com/share/1DFbVGC2J4/?mibextid=wwXIfr" target="_blank"
+                class="hover:text-brand-pink transition-colors"><i data-lucide="facebook"></i></a>
+            <a href="#" class="hover:text-brand-pink transition-colors"><i data-lucide="instagram"></i></a>
+            <a href="#" class="hover:text-brand-pink transition-colors"><i data-lucide="twitter"></i></a>
+        </div>
+        <p class="text-sm opacity-50">&copy; 2026 Jessvie Styles.</p>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity">
+    </div>
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-80 h-full bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-brand-light">
+            <h2 class="text-xl font-serif font-bold">Shopping Bag</h2>
+            <button onclick="closeCart()" class="p-2 hover:bg-white rounded-full transition-colors"><i
+                    data-lucide="x"></i></button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <!-- Items injected via JS -->
+            <div class="text-center text-gray-400 mt-10">
+                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                <p>Your bag is empty</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-brand-light">
+            <div class="flex justify-between items-center mb-4 text-lg font-bold">
+                <span>Total</span>
+                <span id="cart-total">LKR 0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()"
+                class="w-full bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 transition flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ once: true, duration: 1000 });
+    </script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/music.js"></script>
+</body>
+
+</html>

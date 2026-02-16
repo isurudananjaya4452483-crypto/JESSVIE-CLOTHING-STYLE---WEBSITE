@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Jessvie Styles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#FF6B6B',
+                            dark: '#2D3436',
+                            gold: '#D4AF37',
+                            light: '#FFF0F5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-brand-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white shadow-sm py-2 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="assets/images/logo.png" alt="Jessvie Logo"
+                    class="w-12 h-12 object-contain group-hover:scale-110 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-2xl font-serif font-bold tracking-wide">JESSVIE</span>
+                </div>
+            </a>
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="index.html" class="hover:text-brand-pink transition-colors">Home</a>
+                <a href="shop.html" class="hover:text-brand-pink transition-colors">Shop</a>
+                <a href="about.html" class="text-brand-pink font-bold border-b-2 border-brand-pink">About</a>
+                <a href="contact.html" class="hover:text-brand-pink transition-colors">Contact</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button onclick="openCart()" class="hover:text-brand-pink relative">
+                    <i data-lucide="shopping-bag"></i>
+                    <span
+                        class="cart-count absolute -top-1 -right-1 bg-brand-pink text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button class="md:hidden hover:text-brand-pink"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop"
+            class="absolute inset-0 w-full h-full object-cover" alt="Fashion Story">
+        <div class="relative z-20 text-center text-white px-4" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4">Our Story</h1>
+            <p class="text-xl md:text-2xl font-light tracking-wide italic">"Live in your dreams"</p>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <section class="py-20 px-6 max-w-5xl mx-auto text-center space-y-12">
+        <div data-aos="fade-up">
+            <h2 class="text-4xl font-serif font-bold mb-6 text-brand-dark">Dress Like a Princess</h2>
+            <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
+                At Jessvie Styles, we believe every woman deserves to feel beautiful. Located in the heart of
+                Udubaddawa,
+                we bring you the finest collection of ladies' wear, comfortable kids' clothing, and luxurious home
+                essentials.
+                Our mission is simple: to help you <span class="text-brand-pink font-bold italic">live in your
+                    dreams</span> through fashion.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-10" data-aos="fade-up">
+            <div
+                class="p-8 border border-gray-100 rounded-2xl shadow-lg hover:shadow-xl transition-shadow bg-brand-light">
+                <div
+                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-brand-pink shadow-sm">
+                    <i data-lucide="gem" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl mb-2">Premium Quality</h3>
+                <p class="text-gray-500 text-sm">Hand-picked fabrics and designs for elegance and durability.</p>
+            </div>
+
+            <div
+                class="p-8 border border-gray-100 rounded-2xl shadow-lg hover:shadow-xl transition-shadow bg-brand-light">
+                <div
+                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-brand-pink shadow-sm">
+                    <i data-lucide="scissors" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl mb-2">Unique Designs</h3>
+                <p class="text-gray-500 text-sm">Styles you won't find anywhere else, curated just for you.</p>
+            </div>
+
+            <div
+                class="p-8 border border-gray-100 rounded-2xl shadow-lg hover:shadow-xl transition-shadow bg-brand-light">
+                <div
+                    class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-brand-pink shadow-sm">
+                    <i data-lucide="heart" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl mb-2">Made with Love</h3>
+                <p class="text-gray-500 text-sm">From our store to your home, every piece is handled with care.</p>
+            </div>
+        </div>
+
+        <!-- Shop Gallery -->
+        <div class="py-12" data-aos="fade-up">
+            <h2 class="text-3xl font-serif font-bold mb-8 text-center">Our Showroom</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <!-- Photo 2 -->
+                <div class="relative group overflow-hidden rounded-xl h-64">
+                    <img src="assets/images/shop/shop2.jpg" alt="Collection"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <!-- Photo 3 -->
+                <div class="relative group overflow-hidden rounded-xl h-64">
+                    <img src="assets/images/shop/shop3.jpg" alt="New Arrivals"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <!-- Photo 4 -->
+                <div class="relative group overflow-hidden rounded-xl h-64">
+                    <img src="assets/images/shop/shop4.jpg" alt="Feature"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <!-- Photo 5 -->
+                <div class="relative group overflow-hidden rounded-xl h-64">
+                    <img src="assets/images/shop/shop5.jpg" alt="Showcase"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+            </div>
+            <p class="text-center text-sm text-gray-400 mt-4 italic">Visit us to see the full collection!</p>
+        </div>
+
+        <!-- Location visual -->
+        <div class="rounded-3xl overflow-hidden shadow-2xl relative h-96" data-aos="fade-up">
+            <!-- Included a placeholder map image or iframe if real address was perfectly geocodable, sticking to visual representation -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15833.090587635645!2d79.9722!3d7.4811!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2de654f2162d1%3A0x696837f343a99266!2sUdubaddawa!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="absolute bottom-4 left-4 bg-white p-4 rounded-xl shadow-lg max-w-xs text-left">
+                <p class="font-bold text-brand-dark">Visit Us</p>
+                <p class="text-sm text-gray-500">Madampe road, Udubaddawa <br> (6km from Kuliyapitiya town)</p>
+            </div>
+        </div>
+        <!-- Our Promise Section -->
+        <div class="py-20 bg-brand-light mt-20" data-aos="fade-up">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <i data-lucide="star" class="w-12 h-12 text-brand-gold mx-auto mb-6"></i>
+                <h2 class="text-3xl font-serif font-bold mb-6">Our Promise</h2>
+                <p class="text-xl text-gray-600 italic font-light leading-relaxed">
+                    "Every piece at Jessvie is more than just clothing; it's a statement of elegance. We promise to
+                    bring you designs that make you feel confident, beautiful, and uniquely you."
+                </p>
+                <p class="mt-6 font-bold text-brand-dark flex flex-col items-center">
+                    <span class="text-2xl font-serif text-brand-pink mb-1">Vishan Fernando</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Founder & Owner</span>
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-10 pb-6 text-center">
+        <div class="flex gap-4 justify-center mb-6">
+            <a href="https://www.facebook.com/share/1DFbVGC2J4/?mibextid=wwXIfr" target="_blank"
+                class="hover:text-brand-pink transition-colors"><i data-lucide="facebook"></i></a>
+            <a href="#" class="hover:text-brand-pink transition-colors"><i data-lucide="instagram"></i></a>
+            <a href="#" class="hover:text-brand-pink transition-colors"><i data-lucide="twitter"></i></a>
+        </div>
+        <p class="text-sm opacity-50">&copy; 2026 Jessvie Styles.</p>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity">
+    </div>
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-80 h-full bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-brand-light">
+            <h2 class="text-xl font-serif font-bold">Shopping Bag</h2>
+            <button onclick="closeCart()" class="p-2 hover:bg-white rounded-full transition-colors"><i
+                    data-lucide="x"></i></button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <!-- Items injected via JS -->
+            <div class="text-center text-gray-400 mt-10">
+                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                <p>Your bag is empty</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-brand-light">
+            <div class="flex justify-between items-center mb-4 text-lg font-bold">
+                <span>Total</span>
+                <span id="cart-total">LKR 0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()"
+                class="w-full bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 transition flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ once: true, duration: 1000 });
+    </script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/music.js"></script>
+</body>
+
+</html>

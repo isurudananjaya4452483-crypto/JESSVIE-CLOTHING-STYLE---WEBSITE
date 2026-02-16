@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Jessvie Styles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
+
+    <div id="login-container" class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
+        <img src="assets/images/logo.png" alt="Logo" class="w-16 h-16 object-contain mx-auto mb-4">
+        <h2 class="text-3xl font-serif font-bold mb-6 text-gray-800">Admin Access</h2>
+        <input type="password" id="password" placeholder="Enter Password"
+            class="w-full p-3 border rounded-lg mb-4 text-center focus:outline-none focus:ring-2 focus:ring-pink-400">
+        <button onclick="checkPassword()"
+            class="w-full bg-pink-500 text-white py-3 rounded-lg font-bold hover:bg-pink-600 transition">Enter</button>
+        <p id="error-msg" class="text-red-500 text-sm mt-3 hidden">Incorrect Password</p>
+    </div>
+
+    <div id="admin-panel" class="hidden bg-white p-8 rounded-2xl shadow-xl max-w-2xl w-full">
+        <div class="flex justify-between items-center mb-8 border-b pb-4">
+            <h2 class="text-3xl font-serif font-bold text-gray-800">Add New Product</h2>
+            <button onclick="logout()" class="text-sm text-gray-500 hover:text-red-500">Logout</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
+                <input type="text" id="p-name" class="w-full p-3 border rounded-lg" placeholder="e.g. Red Summer Dress">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Price (LKR)</label>
+                <input type="text" id="p-price" class="w-full p-3 border rounded-lg" placeholder="e.g. 3,500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                <select id="p-category" class="w-full p-3 border rounded-lg bg-white">
+                    <option value="ladies">Ladies Wear</option>
+                    <option value="kids">Kids & Baby</option>
+                    <option value="home">Home & Pillows</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Image URL / Path</label>
+                <input type="text" id="p-image" class="w-full p-3 border rounded-lg"
+                    placeholder="assets/images/my-photo.jpg">
+                <p class="text-xs text-gray-400 mt-1">Make sure you put the photo in assets/images first!</p>
+            </div>
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea id="p-desc" class="w-full p-3 border rounded-lg"
+                    placeholder="Short description..."></textarea>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="p-new" class="w-4 h-4 text-pink-600 rounded">
+                <label for="p-new" class="text-sm text-gray-700">Mark as New Arrival</label>
+            </div>
+        </div>
+
+        <button onclick="generateCode()"
+            class="w-full bg-pink-500 text-white py-3 rounded-lg font-bold hover:bg-pink-600 transition mb-6">Generate
+            Code</button>
+
+        <div id="output-area" class="hidden bg-gray-900 text-green-400 p-4 rounded-lg relative">
+            <h3 class="text-white text-sm font-bold mb-2 uppercase tracking-wide">Copy this code:</h3>
+            <pre id="code-output" class="text-xs overflow-x-auto whitespace-pre-wrap"></pre>
+            <button onclick="copyCode()"
+                class="absolute top-2 right-2 bg-gray-700 text-white text-xs px-2 py-1 rounded hover:bg-gray-600">Copy</button>
+            <p class="text-gray-400 text-xs mt-4 border-t border-gray-700 pt-2">
+                <strong>Next Step:</strong> Open <code>assets/js/products.js</code> and paste this code at the bottom of
+                the list (inside the `products` array).
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            if (pass === '1234') { // Simple password
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+            } else {
+                document.getElementById('error-msg').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            location.reload();
+        }
+
+        function generateCode() {
+            const name = document.getElementById('p-name').value;
+            const price = document.getElementById('p-price').value;
+            const category = document.getElementById('p-category').value;
+            const image = document.getElementById('p-image').value;
+            const desc = document.getElementById('p-desc').value;
+            const isNew = document.getElementById('p-new').checked;
+            const id = Math.floor(Math.random() * 10000); // Random ID for simplicity
+
+            const code = `
+    {
+        id: ${id},
+        name: "${name}",
+        price: "${price}",
+        category: "${category}",
+        image: "${image}",
+        isNew: ${isNew},
+        description: "${desc}"
+    },`;
+
+            document.getElementById('code-output').textContent = code;
+            document.getElementById('output-area').classList.remove('hidden');
+        }
+
+        function copyCode() {
+            const code = document.getElementById('code-output').textContent;
+            navigator.clipboard.writeText(code);
+            alert("Code copied! Now paste it into assets/js/products.js");
+        }
+    </script>
+</body>
+
+</html>
